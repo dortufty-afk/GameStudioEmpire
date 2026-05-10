@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Studio Empire</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="startScreen" class="start-screen">
+    <div class="start-art" aria-hidden="true">
+      <div class="pixel-window"></div>
+      <div class="pixel-desk"></div>
+      <div class="pixel-monitor"></div>
+      <div class="pixel-chair"></div>
+      <div class="pixel-coffee"></div>
+    </div>
+    <section class="start-card">
+      <p class="overline">Браузерный tycoon</p>
+      <h1>Game Studio Empire</h1>
+      <p class="intro">
+        Ты сидишь в маленькой комнате. На столе старый компьютер, рядом кружка кофе.
+        Денег мало, опыта почти нет, но в голове уже есть идея первой игры.
+        С этого начинается твоя игровая империя.
+      </p>
+      <label for="studioNameInput">Название студии</label>
+      <input id="studioNameInput" maxlength="32" placeholder="Моя студия">
+      <div class="start-actions">
+        <button id="startNewGame" class="primary-btn">Начать с нуля</button>
+        <button id="loadStartSave" class="ghost-btn">Загрузить сохранение</button>
+      </div>
+      <p id="startHint" class="hint"></p>
+      <p id="bootDiagnostics" class="hint diagnostics">Проверка запуска...</p>
+    </section>
+  </div>
+
+  <main id="gameApp" class="game-app hidden">
+    <header class="top-bar">
+      <div>
+        <span class="tiny-label">Студия</span>
+        <h2 id="studioName">Моя студия</h2>
+      </div>
+      <div class="stat-strip">
+        <span><b id="moneyStat">10 000 ₽</b><small>деньги</small></span>
+        <span><b id="repStat">0</b><small>репутация</small></span>
+        <span><b id="fansStat">0</b><small>фанаты</small></span>
+        <span><b id="energyStat">100</b><small>энергия</small></span>
+        <span><b id="dateStat">Январь 2026</b><small>дата</small></span>
+        <span><b id="chapterStat">Комната</b><small>глава</small></span>
+      </div>
+    </header>
+
+    <section class="layout">
+      <aside class="left-nav">
+        <button class="nav-btn active" data-tab="home">Главная</button>
+        <button class="nav-btn" data-tab="development">Разработка</button>
+        <button class="nav-btn" data-tab="studio">Студия</button>
+        <button class="nav-btn" data-tab="employees">Сотрудники</button>
+        <button class="nav-btn" data-tab="games">Игры</button>
+        <button class="nav-btn" data-tab="history">История</button>
+        <button class="nav-btn" data-tab="market">Рынок</button>
+        <button class="nav-btn" data-tab="tech">Технологии</button>
+        <button class="nav-btn" data-tab="save">Сохранение</button>
+      </aside>
+
+      <section class="stage-panel">
+        <canvas id="officeCanvas" width="960" height="620"></canvas>
+        <div class="scene-caption">
+          <span id="officeName">Комната</span>
+          <span id="sceneMood">Ночная разработка, старый ПК и кофе вместо сна</span>
+        </div>
+      </section>
+
+      <aside class="right-panel">
+        <div id="tabContent"></div>
+      </aside>
+    </section>
+
+    <footer class="bottom-feed">
+      <div>
+        <h3>Последние события</h3>
+        <ul id="eventFeed"></ul>
+      </div>
+      <div>
+        <h3>Новости рынка</h3>
+        <ul id="marketFeed"></ul>
+      </div>
+    </footer>
+  </main>
+
+  <div id="modalLayer" class="modal-layer hidden" role="dialog" aria-modal="true">
+    <section class="modal-card">
+      <button id="closeModal" class="modal-close" aria-label="Закрыть">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+
+  <template id="projectFormTemplate">
+    <form id="projectForm" class="stack-form">
+      <label>Название игры<input id="projectTitle" maxlength="36" placeholder="Космический кликер"></label>
+      <label>Жанр<select id="projectGenre"></select></label>
+      <label>Тема<select id="projectTheme"></select></label>
+      <label>Платформа<select id="projectPlatform"></select></label>
+      <label>Размер<select id="projectSize"></select></label>
+      <label>Маркетинг<select id="projectMarketing"></select></label>
+      <label>Приоритет<select id="projectPriority"></select></label>
+      <button class="primary-btn" type="submit">Начать разработку</button>
+    </form>
+  </template>
+
+  <div id="uiTooltip" class="ui-tooltip hidden" role="tooltip"></div>
+
+  <script src="script.js?v=release-audit-1"></script>
+</body>
+</html>
